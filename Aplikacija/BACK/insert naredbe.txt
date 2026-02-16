@@ -1,0 +1,36 @@
+INSERT INTO Lekar (ID, ImeIPrezime, DatumRodjenja, Email, Lozinka, Telefon, ProfilnaSlika, Ustanova, Prostorija) VALUES
+(4, 'Dr. Milan Petrović', '1980-05-15', 'milan.petrovic@bolnica.rs', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0641234567', 'slike/milan.jpg', 'Klinički Centar Srbije', 'Ordinacija 1'),
+(5, 'Dr. Jelena Jovanović', '1985-09-20', 'jelena.jovanovic@domzdravlja.rs', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0657654321', 'slike/jelena.jpg', 'Dom Zdravlja "Novi Beograd"', 'Ordinacija 3'),
+(6, 'Dr. Nikola Nikolić', '1978-12-10', 'nikola.nikolic@ginekologija.rs', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0639876543', 'slike/nikola.jpg', 'GAK "Narodni Front"', 'Ordinacija 5');
+
+INSERT INTO Porodilja (ImeIPrezime, DatumRodjenja, Email, Lozinka, Telefon, JMBG, LBO, PocetakTrudnoce, DozvoljenoPrikazivanje) VALUES
+('Ana Anić', '1992-03-12', 'ana.anic@email.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0641112233', '1203992715023', '12345678901', '2025-01-15', TRUE),
+('Marija Marić', '1995-07-25', 'marija.maric@email.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0654445566', '2507995715034', '10987654321', '2025-03-01', FALSE),
+('Jovana Jović', '1990-11-08', 'jovana.jovic@email.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0637778899', '0811990715045', '11223344556', '2024-12-10', TRUE),
+('Miona Petrovic', '2006-06-16', 'mp@gmail.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0637778899', '0811990715045', '11223344556', '2024-12-10', TRUE),
+('Katarina Kocic', '2001-02-22', 'k@gmail.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0637778899', '0811990715045', '11223344556', '2024-12-10', TRUE),
+('Jana Janic', '2000-02-18', 'j@gmail.com', '$2b$12$hOGf.UNeB8SXnLlnYmlsl.iBpJJ34AVMdn2Qcgpx2WMkgMhMdRkI6', '0637778899', '0811990715045', '11223344556', '2024-12-10', TRUE);
+
+
+INSERT INTO Leci (ID, IDPorodilje, IDLekara, Aktivno) VALUES
+(4, 4, 4, FALSE),
+(5, 4, 4, FALSE),
+(6, 4, 5, FALSE),
+(7, 4, 4, FALSE),
+(8, 4, 4, FALSE),
+(10, 4, 4, TRUE),
+(9, 6, 4, FALSE);
+
+INSERT INTO Pregled (Termin, IDLeci, IDTipaPregleda, JePotvrdjen) VALUES
+('2025-02-15 10:00:00', 1, 1, TRUE),
+('2025-03-20 11:30:00', 2, 4, TRUE),
+('2025-01-10 09:00:00', 3, 1, FALSE);
+
+INSERT INTO Rezultat (Datum, Tip, Sadrzaj, IDPregleda) VALUES
+('2025-02-16', 'Krvna slika', 'Kompletna krvna slika u granicama normale.', 1),
+('2025-03-21', 'Ultrazvuk', 'Ultrazvučni nalaz uredan, odgovara gestacijskoj nedelji.', 2);
+
+INSERT INTO Preporuka (IDLeci, Tekst, DatumOd, DatumDo) VALUES
+(1, 'Povećan unos gvožđa kroz ishranu i suplemente. Kontrola za mesec dana.', '2025-02-16', '2025-03-16'),
+(2, 'Preporučuje se mirovanje i izbegavanje težih fizičkih aktivnosti.', '2025-03-21', '2025-04-21');
+
